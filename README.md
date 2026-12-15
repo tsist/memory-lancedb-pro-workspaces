@@ -21,7 +21,7 @@
 准备 Git、npm 和 Node.js。推荐使用 **Node 24.16 以上的 24.x**，也可以使用 26.1 以上版本。仅运行 MCP 时可用 Node 22.20。已在 Windows 上验证，其他平台需确认 LanceDB 对应的原生包可用。
 
 ```sh
-git clone --branch v4.3.0 https://github.com/tsist/memory-lancedb-pro-workspaces.git
+git clone --branch v4.3.1 https://github.com/tsist/memory-lancedb-pro-workspaces.git
 cd memory-lancedb-pro-workspaces
 npm ci --omit=dev --omit=peer --ignore-scripts
 node scripts/wiki-smoke.mjs
@@ -56,6 +56,14 @@ node scripts/wiki-smoke.mjs
 Codex 插件清单位于 [plugin.json](.codex-plugin/plugin.json)，可直接查看 [MCP 入口](.mcp.json) 和 [技能文档](skills/memory-lancedb-pro/SKILL.md)。同一客户端只配置一次服务。升级前备份数据目录，停止旧版对同一车道的写入，再切换新进程。需要隔离时给不同客户端使用独立根目录。
 
 未设置根目录时使用 `$CODEX_HOME/memory-lancedb-pro-v4`，未设置 `CODEX_HOME` 时使用用户主目录的 `.codex`。默认数据库和 Wiki 分别在根目录的 `db/` 与 `wiki/` 下。已有库可通过 `CODEX_MEMORY_DB_PATH` 和 `CODEX_MEMORY_WIKI_PATH` 指定。多个写入端需要使用兼容的表名、向量维度和插件版本。
+
+### 一个技能处理三种工作
+
+[`$memory-lancedb-pro`](skills/memory-lancedb-pro/SKILL.md) 只注册一个技能。它按当前问题选择长期记忆、WM 协作或 Wiki 操作说明。请求同时涉及多个目标时，可在同一流程里处理。比如“接续我的音频交付任务，把这段录音放进 Wiki，记住确认后的交付格式”。
+
+- Codex 和 OpenClaw 的插件清单都指向 `skills/`。已经加载该插件时，先检查是否已发现同名技能。OpenClaw 可用 `openclaw skills info memory-lancedb-pro --json` 检查来源和可用状态。
+- 如果客户端只配置了 MCP，且支持读取本地技能，可下载[独立技能包](https://github.com/tsist/memory-lancedb-pro-workspaces/releases/download/v4.3.1/memory-lancedb-pro-skill-4.3.1.zip)，将整个 `memory-lancedb-pro/` 放入客户端的技能目录。保留 `references/` 和 `agents/`。技能包提供用法说明，实际读写仍需要已连接的插件服务。同名技能只保留一份有效入口。
+- 在源码目录运行 `npm run test:skill`，可用临时数据库、合成音频和本地 MCP 验证技能示例，无须提供模型密钥。
 
 ### 第一次使用
 
@@ -112,6 +120,7 @@ npm run typecheck
 npm run build
 npm test
 npm run test:hosts
+npm run test:skill
 ```
 
 已验证 OpenClaw 2026.12.11 的 33 个工具和 MCP 端的 38 个工具。项目保留原插件 ID，避免与原版在同一宿主中同时激活。运行逻辑维护在 `dist/`，源码类型和声明参与严格检查，构建使用 `noEmit`。请勿清空 `dist/`。本仓库通过 GitHub 提供源码，没有发布 npm 包。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory LanceDB Pro · 记忆、任务与 Wiki"
+  short_description: "管理长期记忆、并行工作任务与本地 Wiki，校验修订冲突和多媒体附件"
+  default_prompt: "请用 $memory-lancedb-pro 恢复我指定的任务，回读相关 Wiki 和已确认的决定，列出下一步。"

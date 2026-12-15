@@ -11,7 +11,7 @@ A local memory store, a task board for parallel agents and a Markdown Wiki with 
 Use Node 24.16 or later in the 24.x series, or Node 26.1 or later. The MCP runtime alone also supports Node 22.20. The following smoke test uses a temporary database and Wiki, a generated audio fixture and a local-only memory write. No provider account is required.
 
 ```sh
-git clone --branch v4.3.0 https://github.com/tsist/memory-lancedb-pro-workspaces.git
+git clone --branch v4.3.1 https://github.com/tsist/memory-lancedb-pro-workspaces.git
 cd memory-lancedb-pro-workspaces
 npm ci --omit=dev --omit=peer --ignore-scripts
 node scripts/wiki-smoke.mjs
@@ -26,6 +26,12 @@ In the client's stdio MCP configuration, set the command to `node` and supply th
 | Kimi | `kimi/server.mjs` | `agent:kimi` |
 
 Set `CODEX_MEMORY_ROOT` to the same absolute directory for trusted clients that share a store. Use separate directories for independent profiles. The default is `$CODEX_HOME/memory-lancedb-pro-v4`, with `$HOME/.codex` as the fallback Codex home. The database and vault default to `db/` and `wiki/` under that root. Override individual paths with `CODEX_MEMORY_DB_PATH` and `CODEX_MEMORY_WIKI_PATH`. Back up existing stores and stop older writers before migrating.
+
+## One skill for memory, tasks and Wiki
+
+[`$memory-lancedb-pro`](skills/memory-lancedb-pro/SKILL.md) has one entry point with three on-demand references in Chinese. It can combine a task handoff, a verified Wiki attachment and a correction to a durable fact in one request.
+
+Codex and OpenClaw declare the same skills directory. In OpenClaw, check discovery with `openclaw skills info memory-lancedb-pro --json`. For clients configured only through MCP that also support local skills, extract the [standalone skill archive](https://github.com/tsist/memory-lancedb-pro-workspaces/releases/download/v4.3.1/memory-lancedb-pro-skill-4.3.1.zip) and place the complete `memory-lancedb-pro/` folder in the client's skills directory. Keep the references and UI metadata together and avoid duplicate installations. The skill still needs the plugin tools. Run `npm run test:skill` in the source checkout to exercise its examples using temporary data.
 
 ## Common tasks
 
@@ -47,6 +53,7 @@ npm run typecheck
 npm run build
 npm test
 npm run test:hosts
+npm run test:skill
 ```
 
 Runtime JavaScript is maintained in `dist/`. The TypeScript build runs with `noEmit` and strict declaration checking. Preserve the runtime directory. The host test uses three MCP processes with an isolated shared store and local fixtures.

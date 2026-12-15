@@ -8,7 +8,7 @@ import { createRuntime, closeRuntime, savePersistedConfig, reflectConversation, 
 const runtime = await createRuntime();
 const server = new McpServer({
   name: 'memory-lancedb-pro-v4',
-  version: '4.3.0',
+  version: '4.3.1',
 });
 
 function zodForSchema(schema) {

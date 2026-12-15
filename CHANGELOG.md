@@ -1,5 +1,11 @@
 # Release notes
 
+## 4.3.1 · 2026-12-15
+
+- 单一 [memory-lancedb-pro 技能](skills/memory-lancedb-pro/SKILL.md) 按需加载记忆修订、WM 任务管理和 Wiki 多媒体三个章节。补充同名任务、修订冲突、交接、删除风险和附件校验的操作说明。
+- OpenClaw 原生清单声明技能目录，Codex 沿用同一目录。提供独立技能 ZIP。技能依赖宿主已接入的工具。
+- 新增 `npm run test:skill`。在隔离临时库里运行文档示例，检查版本冲突、并行领取、交接、附件原件和向量预览。没有数据库格式变更。
+
 ## 4.3.0 · 2026-12-15
 
 First independent Workspaces release maintained by [tsist](https://github.com/tsist), based on [canxia-hub/memory-lancedb-pro-v4 v4.2.0](https://github.com/canxia-hub/memory-lancedb-pro-v4/tree/v4.2.0). See [provenance and acknowledgments](UPSTREAM.md).

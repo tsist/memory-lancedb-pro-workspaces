@@ -1,6 +1,6 @@
 {
   "name": "memory-lancedb-pro",
-  "version": "4.3.0",
+  "version": "4.3.1",
   "type": "module",
   "description": "Independent multi-host edition of Memory LanceDB Pro v4 with concurrent tasks, guarded memory edits and a local multimedia Wiki.",
   "main": "dist/index.js",
@@ -65,7 +65,8 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:hosts": "node scripts/check-hosts.mjs"
+    "test:hosts": "node scripts/check-hosts.mjs",
+    "test:skill": "node scripts/check-skill.mjs"
   },
   "peerDependencies": {
     "openclaw": ">=2026.5.6"
