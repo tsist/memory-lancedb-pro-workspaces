@@ -1,0 +1,37 @@
+{
+  "name": "memory-lancedb-pro-workspaces",
+  "version": "4.3.0",
+  "description": "Independent multi-host edition of Memory LanceDB Pro v4 with concurrent tasks, guarded memory edits and a local multimedia Wiki.",
+  "author": {
+    "name": "tsist"
+  },
+  "homepage": "https://github.com/tsist/memory-lancedb-pro-workspaces",
+  "repository": "https://github.com/tsist/memory-lancedb-pro-workspaces",
+  "keywords": [
+    "memory",
+    "lancedb",
+    "wiki",
+    "retrieval",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Memory LanceDB Pro · Workspaces",
+    "shortDescription": "Persistent hybrid memory and Wiki retrieval for Codex",
+    "longDescription": "Independent edition based on canxia-hub/memory-lancedb-pro-v4. Adds scoped memory revisions, multi-agent tasks, a local Wiki and file attachments through MCP.",
+    "developerName": "tsist",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Persistent memory"
+    ],
+    "defaultPrompt": [
+      "Recall relevant memories before answering.",
+      "Store this decision in long-term memory.",
+      "Search the project Wiki for supporting context."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

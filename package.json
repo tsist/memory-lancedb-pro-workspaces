@@ -1,0 +1,82 @@
+{
+  "name": "memory-lancedb-pro",
+  "version": "4.3.0",
+  "type": "module",
+  "description": "Independent multi-host edition of Memory LanceDB Pro v4 with concurrent tasks, guarded memory edits and a local multimedia Wiki.",
+  "main": "dist/index.js",
+  "keywords": [
+    "openclaw",
+    "memory",
+    "lancedb",
+    "vector",
+    "retrieval",
+    "wiki"
+  ],
+  "license": "SEE LICENSE IN NOTICE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsist/memory-lancedb-pro-workspaces.git"
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "runtimeExtensions": [
+      "./dist/index.js"
+    ]
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "openclaw.plugin.json",
+    ".codex-plugin/",
+    ".mcp.json",
+    "skills/",
+    "hooks/",
+    "codex/",
+    "kimi/",
+    "zcode/",
+    "LICENSE",
+    "NOTICE",
+    "LICENSES/",
+    "UPSTREAM.md",
+    "MODIFICATIONS.md",
+    "WM-GUIDE.md",
+    "WIKI-GUIDE.md",
+    "README.en.md",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@lancedb/lancedb": "^0.33.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "apache-arrow": "18.1.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.2",
+    "openclaw": "2026.12.11",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:hosts": "node scripts/check-hosts.mjs"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.5.6"
+  },
+  "private": true,
+  "homepage": "https://github.com/tsist/memory-lancedb-pro-workspaces",
+  "bugs": {
+    "url": "https://github.com/tsist/memory-lancedb-pro-workspaces/issues"
+  },
+  "contributors": [
+    "canxia-hub (upstream Memory LanceDB Pro v4)",
+    "tsist (Workspaces edition)"
+  ]
+}

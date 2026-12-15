@@ -1,0 +1,30 @@
+# Installed packages and build caches
+node_modules/
+.offline-incomplete/
+*.tsbuildinfo
+coverage/
+.vitest/
+*.log
+*.bak
+*.bak-*
+*.tgz
+*.zip
+
+# User-owned state and local development
+.env
+.env.*
+secrets*.json
+config.json
+*.pem
+*.key
+*.sqlite*
+*.lance/
+.lancedb/
+lancedb/
+.openclaw-wiki/
+_media/
+graphify-out/
+test-data/
+.codex/
+.DS_Store
+Thumbs.db

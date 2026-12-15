@@ -1,0 +1,37 @@
+Memory LanceDB Pro · Workspaces
+Independent distribution maintained by tsist
+https://github.com/tsist/memory-lancedb-pro-workspaces
+
+This distribution includes and modifies Memory LanceDB Pro v4 by canxia-hub
+and its contributors. Credit for the upstream engine and original plugin goes
+to that project.
+
+  https://github.com/canxia-hub/memory-lancedb-pro-v4
+  v4.2.0, commit 5ebf7efc06b5d078ac4ad2bd4973a6c48db7666a
+
+The upstream README says "Apache-2.0". The package.json license field says
+"MIT". The pinned tree contains no separate LICENSE or NOTICE. This edition
+carries forward both statements and includes both sets of terms. No choice
+of alternative licenses or exclusive ownership of upstream code is asserted.
+Retain this attribution, the applicable license texts, the change notices
+and any existing notices when redistributing the corresponding code.
+
+  Apache License, Version 2.0                 LICENSE
+  Standard MIT permission and disclaimer     LICENSES/MIT.txt
+
+The upstream sources identify adaptations of OpenClaw memory-lancedb and
+references to the memory-wiki integration. Retain the original source comments.
+OpenClaw is a separate project, distributed under the MIT License.
+
+  https://github.com/openclaw/openclaw
+  Copyright (c) 2025 Peter Steinberger       LICENSES/OpenClaw-2026.5.6-MIT.txt
+  Copyright (c) 2026 OpenClaw Foundation     LICENSES/OpenClaw-MIT.txt
+
+Changes in the Workspaces edition include multi-task coordination, revision
+checks, local Wiki indexing and attachments, host adapters, packaging and
+tests. Original additions by tsist are made available under the Apache
+License, Version 2.0. See UPSTREAM.md, MODIFICATIONS.md and CHANGELOG.md.
+
+Third-party dependencies remain subject to their own terms. This source
+distribution contains no installed dependencies, model weights or user data.
+Names of projects and products identify origin and compatibility only.

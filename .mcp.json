@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "memory-lancedb-pro": {
+      "command": "node",
+      "args": ["./codex/mcp-server.mjs"],
+      "cwd": "."
+    }
+  }
+}
